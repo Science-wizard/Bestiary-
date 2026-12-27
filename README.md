@@ -1283,3 +1283,29 @@ You are designing the conditions under which champions can emerge.
 *An artificial-life laboratory.*
 
 *Where physics gives creatures a body, genetics gives them variation, and evolution writes their history.*
+
+---
+
+# Appendix: Running the implementation
+
+The app described above is implemented in this repository (React + TypeScript + Vite, custom Verlet physics, Canvas rendering, Zustand museum store).
+
+```bash
+npm install
+npm run dev        # development server (default http://localhost:5173)
+npm test           # Vitest: physics, genetics, evolution loop
+npm run typecheck
+npm run build      # production build into dist/
+```
+
+Implemented:
+
+- Verlet particles, distance/brace constraints, oscillating muscle constraints, ground collision with friction, fixed-timestep loop decoupled from rendering (1×/2×/5×/10×, pause, reset).
+- Genome-directed procedural anatomy (limb count/lengths, segments, symmetry, muscle frequency/amplitude/strength, phase spread, sensor & ground-response behavioural genes) — no walking animations or movement scripts.
+- Crossover, parameter/structural/regulatory mutation with recorded mutation history, genetic distance & diversity tracking.
+- Manual pair, top-3 elites, and fitness-lottery selection; 25-second generations with weighted fitness (signed progress, food, survival, stability, energy penalty — raw backward/jittery movement is not rewarded).
+- Flat, Stairs, and Water (buoyancy + drag approximation) environments, switchable mid-generation.
+- Energy economy and food respawn (with regrowth cooldown).
+- Fossil shelf (generation champion, longest surviving, fastest food collector, most genetically distinct, most unusual morphology), two-specimen comparison, and an evolution timeline (best/average fitness, diversity, limbs, efficiency, survival).
+- Ten contextual learning cards (inheritance, mutation, selection, drift, crossover, phenotype/genotype, selection pressure, adaptation, diversity, convergent evolution) that react to events in the simulation.
+- Fossils, timeline, generation, and settings persist in `localStorage`.
